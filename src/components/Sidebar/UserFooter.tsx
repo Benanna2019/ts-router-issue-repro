@@ -6,19 +6,8 @@ import { Settings } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/LoadingSpinner'
-// import { useAuth, useUser, useSignIn } from '@clerk/clerk-react'
+import { useAuth, useUser, useSignIn } from '@clerk/clerk-react'
 
-// Hardcoded user for testing
-const MOCK_USER = {
-    id: 'test-user-1',
-    username: 'testuser',
-    firstName: 'Test',
-    lastName: 'User',
-    imageUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=testuser',
-    publicMetadata: {
-        role: 'admin' as const,
-    },
-}
 
 import { GlobalNavigationContext } from '../Providers'
 import { GitHubIcon } from '../Icon'
@@ -37,14 +26,8 @@ function Container(props: any) {
 export function UserFooter() {
     const { setIsOpen } = React.useContext(GlobalNavigationContext)
     const navigate = useNavigate()
-    // const { signOut} = useAuth();
-    // const { user, isSignedIn } = useUser();
 
-    // Hardcoded user for testing
-    const user = MOCK_USER
-    const isSignedIn = true
-
-    // add better auth hooks here or use the convex query with better auth functions.
+    const { user, isSignedIn } = useUser();
 
     function signInButton() {
         return (

@@ -9,10 +9,10 @@ import { MarkdownRenderer } from '@/components/MarkdownRenderer'
 import { timestampToCleanTime } from '@/lib/utils'
 
 import { PostActions } from './PostActions'
-// import { Doc } from '@convex/_generated/dataModel'
+import type { Doc } from '@convex/_generated/dataModel'
 import { LoadingSpinner } from '../LoadingSpinner'
 
-export function PostDetail({ post }: any) {
+export function PostDetail({ post }: { post: Doc<'posts'> | null }) {
     const scrollContainerRef = React.useRef<HTMLDivElement>(null as any)
     const titleRef = React.useRef<HTMLParagraphElement>(null as any)
 
